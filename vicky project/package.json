@@ -1,0 +1,20 @@
+{
+  "name": "buildnest-solutions",
+  "version": "1.0.0",
+  "description": "Buildnest Solutions — Encrypted Multi-User AI Construction Takeoff, 3D BIM Studio, BOQ & Procurement ERP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init:pg": "node db/init-postgres.js",
+    "test": "node tests/run-tests.js",
+    "check": "node --check server.js && node --check db/crypto.js && node --check db/database.js && node --check db/erp-extensions.js && node --check db/erp-routes.js && node --check db/postgres.js && node --check db/init-postgres.js && node --check db/seed.js && node --check public/js/qrcode.js && node --check public/js/api.js && node --check public/js/calc-engine.js && node --check public/js/takeoff-tools.js && node --check public/js/viewer2d.js && node --check public/js/engine3d.js && node --check public/js/modules.js && node --check public/js/erp-suite.js && node --check public/js/app.js"
+  },
+  "optionalDependencies": {
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "Proprietary"
+}

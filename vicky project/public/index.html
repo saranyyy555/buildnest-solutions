@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020926" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Buildnest" />
+  <title>Buildnest Solutions — Encrypted Construction Takeoff, 3D BIM &amp; Estimation ERP</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- ======================== AUTH VIEW ======================== -->
+  <div id="auth-view" class="auth-shell">
+    <section class="auth-hero">
+      <div class="auth-logo-wrap">
+        <img src="assets/logo.jpg" alt="Buildnest Solutions Logo" class="auth-logo" />
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="enc-pill"><span class="dot-live"></span> AES-256-GCM &bull; SQL Encrypted</span>
+            <span id="auth-datetime" class="dt-pill mono" aria-live="off">-- -- ---- &bull; --:--:--</span>
+          </div>
+          <h1 style="margin-top:10px"><span>Buildnest Solutions</span></h1>
+          <div class="muted"
+            style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-top:4px">
+            AI Construction Takeoff &bull; 3D BIM &bull; ERP
+          </div>
+        </div>
+      </div>
+      <p>
+        Enter project information once and reuse it throughout the entire construction lifecycle — connecting encrypted
+        drawings, AI takeoff, source-linked WebGL 3D building models, deterministic BOQ estimation, and vendor
+        procurement across your team in real time.
+      </p>
+      <div class="auth-pillars">
+        <div class="auth-pillar">
+          <strong>Multi-User RBAC &amp; Live Sync</strong>
+          <span>Admin, Estimator, Engineer &amp; Procurement roles with SSE live updates.</span>
+        </div>
+        <div class="auth-pillar">
+          <strong>SQL Database + AES-256-GCM</strong>
+          <span>Encrypted client records, notes &amp; uploaded drawings with SHA-256 digests.</span>
+        </div>
+        <div class="auth-pillar">
+          <strong>Source-Linked 3D Model Studio</strong>
+          <span>WebGL floors, exploded view, X-ray MEP isolation &amp; live BOQ recalculation.</span>
+        </div>
+        <div class="auth-pillar">
+          <strong>Deterministic Takeoff &amp; BOQ</strong>
+          <span>Assemblies, wastage, labor rates, Low/Avg/High scenarios &amp; CSV/PDF export.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+      </div>
+      <div id="auth-error" class="alert-err hidden"></div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Work Email</label>
+          <input id="login-email" type="email" required placeholder="admin@buildnest.io" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required placeholder="Enter password"
+            autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Secure Workspace</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <div class="field">
+          <label for="reg-name">Full Name</label>
+          <input id="reg-name" type="text" required placeholder="e.g. Rohan Mehta" />
+        </div>
+        <div class="field">
+          <label for="reg-title">Job Title</label>
+          <input id="reg-title" type="text" placeholder="e.g. Quantity Estimator" />
+        </div>
+        <div class="field">
+          <label for="reg-email">Work Email</label>
+          <input id="reg-email" type="email" required placeholder="rohan@company.com" />
+        </div>
+        <div class="field">
+          <label for="reg-password">Password (min 8 chars)</label>
+          <input id="reg-password" type="password" required minlength="8" placeholder="Create a strong password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Multi-User Account</button>
+      </form>
+
+      <div class="demo-roles">
+        <div class="small muted">Quick Demo Access (password: <span class="mono">Buildnest@2026</span>)</div>
+        <div class="demo-role-grid">
+          <button type="button" class="demo-btn" data-demo="admin@buildnest.io">
+            <strong>Aarav Sharma</strong>ADMIN &bull; Full Control
+          </button>
+          <button type="button" class="demo-btn" data-demo="estimator@buildnest.io">
+            <strong>Maya Patel</strong>ESTIMATOR &bull; Takeoff/BOQ
+          </button>
+          <button type="button" class="demo-btn" data-demo="engineer@buildnest.io">
+            <strong>Vikram Nair</strong>ENGINEER &bull; 3D/Validate
+          </button>
+          <button type="button" class="demo-btn" data-demo="procurement@buildnest.io">
+            <strong>Dana Mills</strong>PROCUREMENT &bull; RFQ/PO
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================== MAIN APP SHELL ======================== -->
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <img src="assets/logo.jpg" alt="Buildnest Solutions" />
+        <div>
+          <div class="brand-name">BUILD NEST</div>
+          <div class="brand-sub">Solutions</div>
+        </div>
+      </div>
+
+      <div class="nav-section">Lifecycle</div>
+      <button class="nav-item active" data-nav="dashboard"><span class="nav-ico">&#9635;</span> Dashboard &amp;
+        Estimates</button>
+      <button class="nav-item" data-nav="takeoff"><span class="nav-ico">&#9998;</span> 2D Takeoff Workspace</button>
+      <button class="nav-item" data-nav="studio3d"><span class="nav-ico">&#11042;</span> 3D Model Studio</button>
+      <button class="nav-item" data-nav="calculator"><span class="nav-ico">&#9881;</span> Quantities &amp;
+        Assemblies</button>
+
+      <div class="nav-section">Commercial ERP</div>
+      <button class="nav-item" data-nav="boq"><span class="nav-ico">&#9776;</span> BOQ &amp; Cost Estimation</button>
+      <button class="nav-item" data-nav="finance"><span class="nav-ico">&#128200;</span> Finance Modelling</button>
+      <button class="nav-item" data-nav="pricebook"><span class="nav-ico">&#36;</span> Material Price Book</button>
+      <button class="nav-item" data-nav="quotes"><span class="nav-ico">&#128196;</span> Quotes Storage</button>
+      <button class="nav-item" data-nav="bids"><span class="nav-ico">&#9878;</span> Bid Comparison</button>
+      <button class="nav-item" data-nav="procurement"><span class="nav-ico">&#9744;</span> Procurement &amp;
+        POs</button>
+      <button class="nav-item" data-nav="schedule"><span class="nav-ico">&#128197;</span> PM &amp; Schedule</button>
+      <button class="nav-item" data-nav="site"><span class="nav-ico">&#9638;</span> Budget vs Actuals</button>
+
+      <div class="nav-section">Directories &amp; Hub</div>
+      <button class="nav-item" data-nav="directories"><span class="nav-ico">&#128101;</span> Clients / Vendors /
+        Trades</button>
+      <button class="nav-item" data-nav="sharepoint"><span class="nav-ico">&#128193;</span> SharePoint Hub</button>
+
+      <div class="nav-section">Platform &amp; Trust</div>
+      <button class="nav-item" data-nav="security"><span class="nav-ico">&#128274;</span> Security, SQL &amp;
+        Audit</button>
+      <button class="nav-item" data-nav="roadmap"><span class="nav-ico">&#9670;</span> Architecture &amp;
+        Roadmap</button>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div id="sb-avatar" class="avatar" style="background:#29c5f6">A</div>
+          <div class="user-meta">
+            <strong id="sb-name" class="truncate">User</strong>
+            <span id="sb-role">ROLE</span>
+          </div>
+          <button id="btn-logout" class="btn btn-ghost btn-sm" title="Sign Out">&#x2192;</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-menu-toggle" class="btn btn-secondary btn-sm menu-toggle"
+            aria-label="Open Navigation Menu">&#9776;</button>
+          <h1 id="page-title" class="topbar-title">Dashboard &amp; Estimates</h1>
+          <select id="global-project-select" class="project-picker" aria-label="Active Project"></select>
+        </div>
+        <div class="topbar-right">
+          <span id="live-datetime" class="dt-pill mono" title="Live Local Date &amp; Time">-- -- ---- &bull;
+            --:--:--</span>
+          <button id="btn-share-lan" class="btn btn-secondary btn-sm" title="Open on Phone / Other Devices">&#128241;
+            <span class="hide-sm">Device Link</span></button>
+          <span class="enc-pill hide-md" title="Connected to encrypted SQL server with live multi-user sync">
+            <span class="dot-live"></span> <span id="sse-status">SQL Live &bull; Encrypted</span>
+          </span>
+          <button id="btn-new-project" class="btn btn-primary btn-sm">+ <span class="hide-sm">New
+              Project</span></button>
+        </div>
+      </header>
+
+      <main id="workspace-root" class="content-scroll"></main>
+
+      <!-- Mobile Quick Bottom Navigation -->
+      <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <button class="mb-nav-btn active" data-nav="dashboard"><span>&#9635;</span><small>Projects</small></button>
+        <button class="mb-nav-btn" data-nav="takeoff"><span>&#9998;</span><small>2D</small></button>
+        <button class="mb-nav-btn" data-nav="studio3d"><span>&#11042;</span><small>3D</small></button>
+        <button class="mb-nav-btn" data-nav="boq"><span>&#9776;</span><small>BOQ</small></button>
+        <button class="mb-nav-btn" id="mb-more-btn"><span>&#8942;</span><small>More</small></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+  <!-- Toast Notifications -->
+  <div id="toast-root" class="toast-stack"></div>
+
+  <script src="js/qrcode.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/calc-engine.js"></script>
+  <script src="js/takeoff-tools.js"></script>
+  <script src="js/viewer2d.js"></script>
+  <script src="js/engine3d.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/erp-suite.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

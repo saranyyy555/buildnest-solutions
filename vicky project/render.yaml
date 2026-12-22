@@ -1,0 +1,35 @@
+databases:
+  - name: buildnest-postgres
+    databaseName: buildnest_solutions
+    user: buildnest_app
+    plan: free
+
+services:
+  - type: web
+    name: buildnest-solutions
+    runtime: node
+    plan: starter
+    buildCommand: npm install pg --no-save && npm run check
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    disk:
+      name: buildnest-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: buildnest-postgres
+          property: connectionString
+      - key: SQLITE_DB_PATH
+        value: /app/data/buildnest.db
+      - key: BUILDNEST_ENCRYPTION_KEY
+        generateValue: true
+      - key: BUILDNEST_SESSION_SECRET
+        generateValue: true

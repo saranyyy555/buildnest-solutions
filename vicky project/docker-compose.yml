@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: buildnest-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: buildnest_solutions
+      POSTGRES_USER: buildnest_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ChangeMeStrong2026!}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/postgres-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buildnest_app -d buildnest_solutions"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  buildnest:
+    build: .
+    container_name: buildnest-solutions
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: postgres://buildnest_app:${POSTGRES_PASSWORD:-ChangeMeStrong2026!}@postgres:5432/buildnest_solutions
+      BUILDNEST_ENCRYPTION_KEY: ${BUILDNEST_ENCRYPTION_KEY:-}
+      BUILDNEST_SESSION_SECRET: ${BUILDNEST_SESSION_SECRET:-}
+      COOKIE_SECURE: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - appdata:/app/data
+
+volumes:
+  pgdata:
+  appdata:
